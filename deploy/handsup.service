@@ -1,0 +1,21 @@
+[Unit]
+Description=HandsUp anonymous Q&A server
+After=network.target
+
+[Service]
+Type=simple
+User=yuto
+WorkingDirectory=/home/yuto/handsup/backend
+EnvironmentFile=/home/yuto/handsup/backend/.env
+ExecStart=/usr/local/bin/node /home/yuto/handsup/backend/dist/index.js
+Restart=on-failure
+RestartSec=3
+# Raspberry Pi Zero 2 W (512MB) 向けにメモリ上限を設定
+MemoryMax=220M
+# ログは journald へ
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=handsup
+
+[Install]
+WantedBy=multi-user.target

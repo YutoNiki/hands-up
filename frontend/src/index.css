@@ -1,0 +1,60 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zilla+Slab:wght@500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  /* 温かみのある紙のような下地に、ごく淡い光のグラデーションを重ねる */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(60rem 40rem at 15% -10%, rgba(61, 90, 128, 0.08), transparent 60%),
+      radial-gradient(50rem 40rem at 100% 0%, rgba(238, 108, 77, 0.07), transparent 55%),
+      linear-gradient(180deg, #f8f6f3 0%, #f4f1ec 100%);
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/60 shadow-glass;
+  }
+
+  .card {
+    @apply bg-canvas-raised/90 backdrop-blur-sm border border-line shadow-soft;
+  }
+}
+
+/* スクロールバーを控えめに */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(26, 21, 35, 0.15);
+  border-radius: 9999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(26, 21, 35, 0.28);
+  background-clip: content-box;
+}
